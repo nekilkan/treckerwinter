@@ -1,0 +1,2240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>3 этапа идеальной зимы — iPhone Планер</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --soft: #efeae2;
+      --ink: #1e242b;
+      --muted: #66707a;
+      --border: rgba(30, 36, 43, 0.11);
+      --nordic: #385a7c;
+      --nordic-bg: rgba(56, 90, 124, 0.12);
+      --berry: #b85d74;
+      --berry-bg: rgba(184, 93, 116, 0.13);
+      --sage: #3f7a63;
+      --sage-bg: rgba(63, 122, 99, 0.14);
+      --amber: #b46d22;
+      --amber-bg: rgba(180, 109, 34, 0.14);
+      --danger: #c64545;
+      --shadow: 0 8px 24px rgba(24, 30, 38, 0.06);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bot: env(safe-area-inset-bottom, 0px);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #101318;
+      --card: #181d25;
+      --soft: #222934;
+      --ink: #f1f4f8;
+      --muted: #9aa5b4;
+      --border: rgba(241, 244, 248, 0.12);
+      --nordic: #6c99c4;
+      --nordic-bg: rgba(108, 153, 196, 0.16);
+      --berry: #df829a;
+      --berry-bg: rgba(223, 130, 154, 0.16);
+      --sage: #5db08d;
+      --sage-bg: rgba(93, 176, 141, 0.16);
+      --amber: #e29b47;
+      --amber-bg: rgba(226, 155, 71, 0.16);
+      --danger: #e56464;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      overflow-x: hidden;
+      min-height: 100dvh;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding-top: calc(var(--safe-top) + 10px);
+      padding-bottom: calc(var(--safe-bot) + 84px);
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--ink);
+      border-radius: 13px;
+      height: 36px;
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .sec-title {
+      margin: 3px 0 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .sub {
+      margin: 4px 0 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .pill-nordic { background: var(--nordic-bg); color: var(--nordic); }
+    .pill-berry { background: var(--berry-bg); color: var(--berry); }
+    .pill-sage { background: var(--sage-bg); color: var(--sage); }
+    .pill-amber { background: var(--amber-bg); color: var(--amber); }
+
+    .seg-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .seg-btn {
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--muted);
+      border-radius: 13px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex: 1 1 auto;
+      text-align: center;
+    }
+
+    .seg-btn.active-nordic { background: var(--nordic); color: #fff; border-color: var(--nordic); }
+    .seg-btn.active-berry { background: var(--berry); color: #fff; border-color: var(--berry); }
+    .seg-btn.active-sage { background: var(--sage); color: #fff; border-color: var(--sage); }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--soft);
+      border-radius: 15px;
+      padding: 9px 11px;
+      margin-bottom: 7px;
+    }
+
+    .check-area {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: none;
+      border: none;
+      color: var(--ink);
+      text-align: left;
+      padding: 0;
+      flex: 1;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .chk {
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      color: transparent;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .chk.done {
+      background: var(--nordic);
+      border-color: var(--nordic);
+      color: #fff;
+    }
+
+    .chk.berry.done {
+      background: var(--berry);
+      border-color: var(--berry);
+    }
+
+    .chk.sage.done {
+      background: var(--sage);
+      border-color: var(--sage);
+    }
+
+    .item-txt {
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .item-txt.done {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+
+    .item-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .del-btn {
+      border: none;
+      background: none;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 4px 6px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .inp {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 9px 11px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .inp-sm {
+      flex: 0 0 82px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-nordic { background: var(--nordic); color: #fff; }
+    .btn-berry { background: var(--berry); color: #fff; }
+    .btn-sage { background: var(--sage); color: #fff; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-soft { background: var(--soft); color: var(--ink); border: 1px solid var(--border); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .stat-box {
+      background: var(--soft);
+      border-radius: 15px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .prog-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--soft);
+      overflow: hidden;
+      margin: 6px 0;
+    }
+
+    .prog-fill {
+      height: 100%;
+      background: var(--nordic);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* 7-дневный планер и сдвиг времени */
+    .day-pills {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .day-pill {
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 7px 2px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .day-pill.today-mark { border-color: var(--berry); }
+    .day-pill.active { background: var(--nordic); border-color: var(--nordic); color: #fff; }
+
+    .sched-card {
+      background: var(--soft);
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid transparent;
+    }
+
+    .sched-card.shifted {
+      border-color: var(--sage);
+      background: var(--sage-bg);
+    }
+
+    .sched-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-btn.accent {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fff;
+    }
+
+    /* Марафоны на 20 дней */
+    .marathon-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .m-day-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 7px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .m-day-btn.checked {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fff;
+    }
+
+    /* Таймер и 3D-холст */
+    .timer-display {
+      font-size: 40px;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: 0.03em;
+      padding: 10px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .loft-canvas {
+      width: 100%;
+      height: 250px;
+      border-radius: 18px;
+      display: block;
+      background: #141210;
+      touch-action: none;
+      border: 1px solid var(--border);
+    }
+
+    .ach-photo {
+      width: 100%;
+      max-height: 165px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-top: 8px;
+    }
+
+    /* Календарь статусов */
+    .cal-head-grid, .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      text-align: center;
+    }
+
+    .cal-head-grid div {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+
+    .cal-day {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--soft);
+    }
+
+    .st-none { background: rgba(214, 58, 58, 0.28); color: #ff9e9e; border-color: rgba(214, 58, 58, 0.5); }
+    .st-one { background: rgba(244, 130, 140, 0.28); color: #ffc2c8; border-color: rgba(244, 130, 140, 0.5); }
+    .st-part { background: rgba(235, 140, 40, 0.28); color: #ffd09b; border-color: rgba(235, 140, 40, 0.5); }
+    .st-full { background: rgba(54, 168, 114, 0.30); color: #9cf2c8; border-color: rgba(54, 168, 114, 0.55); }
+
+    html:not([data-theme="dark"]) .st-none { color: #9c1f1f; }
+    html:not([data-theme="dark"]) .st-one { color: #9e2d3b; }
+    html:not([data-theme="dark"]) .st-part { color: #964e08; }
+    html:not([data-theme="dark"]) .st-full { color: #186640; }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .leg-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    /* Нижняя панель навигации */
+    .tab-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 6px 6px calc(var(--safe-bot) + 6px);
+      z-index: 40;
+    }
+
+    .tab-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      border-radius: 12px;
+      padding: 5px 1px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--muted);
+      font-size: 9.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      background: var(--nordic-bg);
+      color: var(--nordic);
+    }
+
+    .nav-ico {
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    /* Модальное окно и тост */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 22px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      max-height: 85dvh;
+      overflow-y: auto;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--safe-bot) + 76px);
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 70;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div>
+        <div class="brand-title">3 этапа идеальной зимы</div>
+        <div class="brand-sub" id="today-sub">iPhone Life Planner</div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="btn-year-summary">🏆 Итоги года</button>
+        <button type="button" class="icon-btn" id="btn-theme">☀️</button>
+      </div>
+    </header>
+
+    <!-- 1. ЗИМА И АНТИВЫГОРАНИЕ -->
+    <section class="view active" id="view-winter">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill pill-nordic">Система зимы</span>
+            <h1 class="sec-title">Квантовый скачок к весне</h1>
+          </div>
+          <span class="pill pill-sage" id="winter-day-pct">0%</span>
+        </div>
+        <p class="sub">Не меняй всё за неделю — выстрой устойчивую систему по трём зимним этапам и береги ресурс.</p>
+
+        <div class="seg-row" id="winter-segs">
+          <button type="button" class="seg-btn active-nordic" data-wsub="p1">1. База (1–21 дек)</button>
+          <button type="button" class="seg-btn" data-wsub="p2">2. Праздники</button>
+          <button type="button" class="seg-btn" data-wsub="p3">3. Дофамин</button>
+          <button type="button" class="seg-btn" data-wsub="burn">🌿 Выгорание</button>
+        </div>
+
+        <div id="winter-content"></div>
+      </div>
+    </section>
+
+    <!-- 2. 7-ДНЕВНЫЙ ПЛАНЕР С АВТОСДВИГОМ ВРЕМЕНИ -->
+    <section class="view" id="view-schedule">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill pill-nordic" id="sched-day-label">День недели</span>
+            <h2 class="sec-title">🗓️ Планер на каждый день</h2>
+          </div>
+          <button type="button" class="btn btn-amber" id="btn-rule20" style="padding:7px 10px;font-size:11px;">Правило 20%: ВЫКЛ</button>
+        </div>
+        <p class="sub" id="rule20-hint">Сделала дело раньше? Нажми «Сделано сейчас» или «−15 мин» — остальные дела дня сдвинутся автоматически.</p>
+
+        <div class="day-pills" id="sched-day-pills"></div>
+
+        <div class="list-item" style="flex-wrap:wrap;gap:6px;">
+          <span class="item-txt" id="shift-summary-text" style="font-size:12px;">Резерв времени: 0 мин</span>
+          <div style="display:flex;gap:5px;">
+            <button type="button" class="mini-btn" id="btn-undo-shift">↩ Отменить сдвиг</button>
+            <button type="button" class="mini-btn" id="btn-reset-day-sched">Сброс дня</button>
+          </div>
+        </div>
+
+        <div class="seg-row" id="sched-segs">
+          <button type="button" class="seg-btn active-nordic" data-ssub="day">Расписание дня</button>
+          <button type="button" class="seg-btn" data-ssub="tools">+ Дело / Копировать</button>
+          <button type="button" class="seg-btn" data-ssub="balance">Баланс недели</button>
+        </div>
+
+        <div id="schedule-content"></div>
+      </div>
+    </section>
+
+    <!-- 3. МАРАФОНЫ НА 20 ДНЕЙ -->
+    <section class="view" id="view-marathons">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill pill-sage">Ежедневные галочки</span>
+            <h2 class="sec-title">🔥 Марафоны на 20 дней</h2>
+          </div>
+          <span class="pill pill-berry" id="marathon-count-badge">0</span>
+        </div>
+        <p class="sub">Отмечай каждый день галочкой, когда цель выполнена. Выбери готовый марафон или создай свой.</p>
+
+        <div class="seg-row" id="marathon-presets-row">
+          <button type="button" class="seg-btn" data-mpreset="code40">+ 💻 40 ч кода</button>
+          <button type="button" class="seg-btn" data-mpreset="skin20">+ ✨ Уход 20 дн</button>
+          <button type="button" class="seg-btn" data-mpreset="clean20">+ 🥗 Питание 20 дн</button>
+          <button type="button" class="seg-btn" data-mpreset="read20">+ 📚 Книги 20 дн</button>
+        </div>
+
+        <div class="input-row">
+          <input type="text" class="inp" id="inp-m-title" placeholder="Свой марафон на 20 дней..." />
+          <input type="text" class="inp inp-sm" id="inp-m-icon" value="🎯" maxlength="4" style="text-align:center;" />
+        </div>
+        <div class="input-row">
+          <input type="text" class="inp" id="inp-m-goal" placeholder="Цель на каждый день (напр. 2 ч кода)" />
+          <button type="button" class="btn btn-sage" id="btn-add-marathon">Создать</button>
+        </div>
+      </div>
+
+      <div id="marathons-list"></div>
+    </section>
+
+    <!-- 4. РУТИНА: УХОД ЗА ЛИЦОМ, ПИТАНИЕ/ККАЛ, КНИГИ, ЭКРАННОЕ ВРЕМЯ -->
+    <section class="view" id="view-routine">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill pill-berry">Утро и вечер</span>
+            <h2 class="sec-title">🧴 Поэтапный уход за лицом</h2>
+          </div>
+          <span class="pill pill-sage" id="skin-badge">0/8</span>
+        </div>
+
+        <div class="item-txt" style="margin:6px 0 4px;">☀️ Утром (3 шага):</div>
+        <div id="skin-am-list"></div>
+
+        <div class="item-txt" style="margin:10px 0 4px;">🌙 Вечером (5 шагов):</div>
+        <div id="skin-pm-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill pill-amber">Питание и ккал</span>
+            <h2 class="sec-title">🥗 Дневник калорий</h2>
+          </div>
+          <span class="pill pill-nordic" id="kcal-badge">0 / 1900 ккал</span>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" id="kcal-bar" style="width:0%;background:var(--amber);"></div></div>
+        <div class="input-row">
+          <input type="text" class="inp" id="inp-meal-name" placeholder="Блюдо или перекус..." />
+          <input type="number" inputmode="numeric" class="inp inp-sm" id="inp-meal-kcal" placeholder="Ккал" />
+          <button type="button" class="btn btn-amber" id="btn-add-meal">+</button>
+        </div>
+        <div id="meals-list" style="margin-top:8px;"></div>
+        <div class="input-row">
+          <input type="number" inputmode="numeric" class="inp" id="inp-kcal-goal" placeholder="Дневная норма ккал (по умолч. 1900)" />
+          <button type="button" class="btn btn-soft" id="btn-save-kcal-goal">Норма</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill pill-nordic">Чтение</span>
+            <h2 class="sec-title">📚 Трекер книг</h2>
+          </div>
+          <span class="pill pill-sage" id="books-total-badge">0 стр.</span>
+        </div>
+        <div class="input-row">
+          <input type="text" class="inp" id="inp-book-title" placeholder="Название книги..." />
+          <input type="number" inputmode="numeric" class="inp inp-sm" id="inp-book-pages" placeholder="Стр." />
+          <button type="button" class="btn btn-nordic" id="btn-add-book">+</button>
+        </div>
+        <div id="books-list" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill pill-berry">Экранное время</span>
+            <h2 class="sec-title">📱 Автосчёт + ввод с iPhone</h2>
+          </div>
+          <span class="pill pill-nordic" id="screen-badge">0 мин</span>
+        </div>
+        <p class="sub">Сайт автоматически считает активное время на странице и позволяет добавить минуты из iOS «Экранного времени».</p>
+        <div class="grid-2">
+          <div class="stat-box">
+            <div class="stat-val" id="screen-live-min">0 м</div>
+            <div class="stat-lbl">На сайте сегодня</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="screen-phone-min">0 м</div>
+            <div class="stat-lbl">Добавлено с iPhone</div>
+          </div>
+        </div>
+        <div class="input-row">
+          <input type="number" inputmode="numeric" class="inp" id="inp-phone-min" placeholder="Минуты с iPhone (напр. 45)" />
+          <button type="button" class="btn btn-berry" id="btn-add-phone-min">Добавить</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. УЧЁБА, ТАЙМЕР И ФОТО-ДОСТИЖЕНИЯ -->
+    <section class="view" id="view-study">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill pill-nordic">Фокус и прогресс</span>
+            <h2 class="sec-title">⏱️ Таймер учёбы</h2>
+          </div>
+          <span class="pill pill-sage" id="study-today-badge">Сегодня: 0 мин</span>
+        </div>
+        <p class="sub" id="study-gate-note">Для автонаполнения комнаты и заселения нужно набрать минимум 60 мин (1 ч) таймера за сегодня.</p>
+
+        <div class="seg-row" id="preset-min-row">
+          <button type="button" class="seg-btn" data-mins="25">25 мин</button>
+          <button type="button" class="seg-btn active-nordic" data-mins="60">60 мин (1 ч)</button>
+          <button type="button" class="seg-btn" data-mins="90">90 мин</button>
+          <button type="button" class="seg-btn" data-mins="120">120 мин</button>
+        </div>
+
+        <div class="timer-display" id="timer-display">60:00</div>
+
+        <div class="grid-3">
+          <button type="button" class="btn btn-sage" id="btn-timer-start">▶ Старт</button>
+          <button type="button" class="btn btn-soft" id="btn-timer-pause">⏸ Пауза</button>
+          <button type="button" class="btn btn-berry" id="btn-timer-done">✓ Завершить</button>
+        </div>
+
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+          <div class="item-txt" style="margin-bottom:6px;">Записать цель / результат и прикрепить фото</div>
+          <input type="text" class="inp" id="inp-ach-title" placeholder="Что сделала за сессию учёбы?" />
+          <div class="input-row">
+            <input type="file" accept="image/*" class="inp" id="inp-ach-photo" style="padding:6px;font-size:12px;" />
+            <button type="button" class="btn btn-nordic" id="btn-save-ach">Сохранить</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill pill-sage">Портфолио целей</span>
+            <h2 class="sec-title">🏅 Достижения</h2>
+          </div>
+          <span class="pill pill-nordic" id="ach-count-badge">0</span>
+        </div>
+        <div id="ach-list"></div>
+      </div>
+    </section>
+
+    <!-- 6. 3D-ЛОФТ, ЖИЛЬЁ ПО ЧАСАМ И 16-ЭТАЖНЫЙ ГОРОД -->
+    <section class="view" id="view-city">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill pill-berry">Интерактивный 3D-лофт</span>
+            <h2 class="sec-title" id="apt-tier-title">Студия (&lt; 1 ч)</h2>
+          </div>
+          <span class="pill pill-sage" id="loft-items-badge">0 предметов</span>
+        </div>
+        <p class="sub" id="apt-tier-desc">Прогрессия жилья по часам учёбы: Студия (&lt;1ч) → Однушка (1–2ч) → Двушка (2–4ч) → Трёшка (4–6ч) → Четырёшка (6–8ч) → 5-комнатная (8+ч).</p>
+
+        <canvas class="loft-canvas" id="loft-canvas"></canvas>
+
+        <div class="input-row" style="margin-top:10px;">
+          <button type="button" class="btn btn-sage" id="btn-settle-here" style="flex:1;">🏠 Заселить / Обновить лофт</button>
+          <button type="button" class="btn btn-soft" id="btn-reset-cam">🔄 Ракурс</button>
+        </div>
+        <div class="item-note" id="settle-lock-status" style="margin-top:6px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill pill-nordic">16 этажей → Двор → Город</span>
+            <h2 class="sec-title">🏙️ Город учёбы</h2>
+          </div>
+          <span class="pill pill-amber" id="city-stage-badge">Этаж 1 / 16</span>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" id="city-prog-bar" style="width:0%;background:var(--sage);"></div></div>
+        <p class="sub" id="city-stage-desc">После 16 этажей многоэтажки открывается двор, затем следующая многоэтажка и целый город.</p>
+        <div class="grid-3">
+          <div class="stat-box">
+            <div class="stat-val" id="city-floors-val">1/16</div>
+            <div class="stat-lbl">Этажи дома</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="city-yard-val">0%</div>
+            <div class="stat-lbl">Двор и парк</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="city-blocks-val">1</div>
+            <div class="stat-lbl">Домов в городе</div>
+          </div>
+        </div>
+        <div class="input-row">
+          <button type="button" class="btn btn-nordic" id="btn-build-next" style="flex:1;">🏗️ Построить следующий этап</button>
+          <button type="button" class="btn btn-amber" id="btn-trigger-year-reset">📅 Сброс года</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. КАЛЕНДАРЬ И СТАТИСТИКА ЗА МЕСЯЦ И ГОД -->
+    <section class="view" id="view-calendar">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill pill-sage">Месяц и год</span>
+            <h2 class="sec-title">📅 Календарь активности</h2>
+          </div>
+          <span class="pill pill-nordic" id="cal-month-label">Месяц</span>
+        </div>
+
+        <div class="cal-head-grid">
+          <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+
+        <div class="legend-row">
+          <span><i class="leg-dot" style="background:rgba(214,58,58,0.55);"></i>Ничего</span>
+          <span><i class="leg-dot" style="background:rgba(244,130,140,0.55);"></i>1 пункт</span>
+          <span><i class="leg-dot" style="background:rgba(235,140,40,0.55);"></i>Не всё</span>
+          <span><i class="leg-dot" style="background:rgba(54,168,114,0.6);"></i>Всё</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill pill-amber">Аналитика</span>
+            <h2 class="sec-title">📊 Статистика за месяц и год</h2>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div class="stat-box">
+            <div class="stat-val" id="stat-month-full">0</div>
+            <div class="stat-lbl">«Зелёных» дней за месяц</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stat-month-study">0 ч</div>
+            <div class="stat-lbl">Учёба за месяц</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stat-year-full">0</div>
+            <div class="stat-lbl">«Зелёных» дней за год</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stat-year-study">0 ч</div>
+            <div class="stat-lbl">Учёба за год</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- НИЖНЯЯ НАВИГАЦИЯ -->
+  <nav class="tab-bar">
+    <div class="tab-inner">
+      <button type="button" class="nav-btn active" data-tab="winter"><span class="nav-ico">❄️</span><span>Зима</span></button>
+      <button type="button" class="nav-btn" data-tab="schedule"><span class="nav-ico">🗓️</span><span>Планер</span></button>
+      <button type="button" class="nav-btn" data-tab="marathons"><span class="nav-ico">🔥</span><span>20 дней</span></button>
+      <button type="button" class="nav-btn" data-tab="routine"><span class="nav-ico">🧴</span><span>Рутина</span></button>
+      <button type="button" class="nav-btn" data-tab="study"><span class="nav-ico">⏱️</span><span>Учёба</span></button>
+      <button type="button" class="nav-btn" data-tab="city"><span class="nav-ico">🏙️</span><span>Город</span></button>
+      <button type="button" class="nav-btn" data-tab="calendar"><span class="nav-ico">📅</span><span>Итоги</span></button>
+    </div>
+  </nav>
+
+  <!-- МОДАЛЬНОЕ ОКНО -->
+  <div class="modal-bg" id="modal-bg">
+    <div class="modal-card" id="modal-body"></div>
+  </div>
+
+  <!-- ТОСТ-УВЕДОМЛЕНИЕ -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORE_KEY = 'winter_iphone_planner_v4_full';
+      var MIN_STUDY_MIN = 60;
+      var DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+      var DAY_SHORT = { mon: 'Пн', tue: 'Вт', wed: 'Ср', thu: 'Чт', fri: 'Пт', sat: 'Сб', sun: 'Вс' };
+      var DAY_FULL = {
+        mon: 'Понедельник', tue: 'Вторник', wed: 'Среда', thu: 'Четверг',
+        fri: 'Пятница', sat: 'Суббота', sun: 'Воскресенье'
+      };
+
+      var SKIN_AM = [
+        { id: 'am1', name: '1. Тоник', hint: 'Увлажнение и баланс pH' },
+        { id: 'am2', name: '2. Сыворотка', hint: 'Антиоксиданты / сияние' },
+        { id: 'am3', name: '3. Крем', hint: 'Защита и комфорт кожи' }
+      ];
+
+      var SKIN_PM = [
+        { id: 'pm1', name: '1. Пенка', hint: 'Бережное очищение' },
+        { id: 'pm2', name: '2. Энзимка', hint: 'Мягкое обновление' },
+        { id: 'pm3', name: '3. Тоник', hint: 'Восстановление баланса' },
+        { id: 'pm4', name: '4. Сыворотка', hint: 'Питание и восстановление' },
+        { id: 'pm5', name: '5. Крем', hint: 'Ночной барьер' }
+      ];
+
+      var BURNOUT_TIPS = [
+        { t: 'Правило 20%', d: 'В дни спада делай 20–30 минут практики вместо 2 часов, чтобы не бросить систему.' },
+        { t: 'Отдых без вины', d: 'Восстановление в праздники и паузы — часть роста, а не откат назад.' },
+        { t: 'Анти-скролл вечером', d: 'За 30–60 минут до сна убери бесконечные ленты в пользу книги или тишины.' },
+        { t: 'Минимум опор', d: 'Оставь сон, прогулку и один мягкий шаг, если чувствуешь перегруз.' }
+      ];
+
+      var DOPAMINE_IDEAS = [
+        { id: 'd1', cat: 'Свидание с собой', txt: 'Тёплый кофе и прогулка по зимнему маршруту в наушниках' },
+        { id: 'd2', cat: 'Впечатления', txt: 'Выставка, кино или уютное кафе в новом районе' },
+        { id: 'd3', cat: 'Творчество', txt: 'Мастер-класс или сборка нового элемента 3D-комнаты' },
+        { id: 'd4', cat: 'Движение', txt: 'Растяжка или мягкая тренировка под любимый плейлист' }
+      ];
+
+      var MARATHON_PRESETS = {
+        code40: { icon: '💻', title: '40 часов кода и 3D за 20 дней', goal: 'Ежедневная практика кода / 3D' },
+        skin20: { icon: '✨', title: '20 дней ухода за лицом', goal: 'Утренний и вечерний уход' },
+        clean20: { icon: '🥗', title: '20 дней баланса питания', goal: 'Осознанный рацион по норме ккал' },
+        read20: { icon: '📚', title: '20 дней чтения', goal: 'Чтение страниц книги каждый день' }
+      };
+
+      var BALANCE_ROWS = [
+        ['Колледж', '30 ч/нед по будням'],
+        ['Домашка', '14 ч/нед в выходные (блоками 50/10)'],
+        ['Дорога', '14 ч/нед с пользой или прогулкой'],
+        ['Проект / Код', '14 ч/нед (или 20–30 мин по правилу 20%)'],
+        ['Прогулки', '~10 ч/нед на свежем воздухе'],
+        ['Уборка, еда, уход', '~7 ч/нед на каждую сферу'],
+        ['Сон', '7,5 ч в будни, 7–9 ч в выходные']
+      ];
+
+      function pad2(n) { return String(n).padStart(2, '0'); }
+
+      function todayKey() {
+        var d = new Date();
+        return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+      }
+
+      function currentDayKey() {
+        var jsDay = new Date().getDay();
+        return jsDay === 0 ? 'sun' : DAY_KEYS[jsDay - 1];
+      }
+
+      function toMins(hhmm) {
+        var p = String(hhmm || '00:00').split(':');
+        return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
+      }
+
+      function fromMins(total) {
+        var m = ((Math.round(total) % 1440) + 1440) % 1440;
+        return pad2(Math.floor(m / 60)) + ':' + pad2(m % 60);
+      }
+
+      function makeWeekdayPlan(dk) {
+        return [
+          { id: dk + '_1', start: 360, dur: 70, origStart: 360, origDur: 70, task: 'Подъём, завтрак, утренний уход, сборы', note: '06:00–07:10 • спокойные сборы', done: '', shiftMin: 0 },
+          { id: dk + '_2', start: 430, dur: 70, origStart: 430, origDur: 70, task: 'Дорога в колледж', note: 'Разборы по JS / 3D в пути', done: '', shiftMin: 0 },
+          { id: dk + '_3', start: 500, dur: 420, origStart: 500, origDur: 420, task: 'Колледж', note: '7 ч в день', done: '', shiftMin: 0 },
+          { id: dk + '_4', start: 920, dur: 90, origStart: 920, origDur: 90, task: 'Дорога домой + прогулка', note: '1–2 остановки пешком', done: '', shiftMin: 0 },
+          { id: dk + '_5', start: 1010, dur: 50, origStart: 1010, origDur: 50, task: 'Обед / перекус без экранов', note: 'Отдых после дороги', done: '', shiftMin: 0 },
+          { id: dk + '_6', start: 1060, dur: 120, origStart: 1060, origDur: 120, task: 'Проект / Код (JS и 3D-комната)', note: 'Практика в коде', code: true, done: '', shiftMin: 0 },
+          { id: dk + '_7', start: 1180, dur: 70, origStart: 1180, origDur: 70, task: 'Прогулка + лёгкая уборка', note: 'Свежий воздух и порядок', done: '', shiftMin: 0 },
+          { id: dk + '_8', start: 1250, dur: 70, origStart: 1250, origDur: 70, task: 'Ужин, вечерний уход за собой', note: 'Спокойный вечер', done: '', shiftMin: 0 },
+          { id: dk + '_9', start: 1320, dur: 30, origStart: 1320, origDur: 30, task: 'Подготовка ко сну (без лент)', note: 'Тишина, книга или музыка', done: '', shiftMin: 0 },
+          { id: dk + '_10', start: 1350, dur: 450, origStart: 1350, origDur: 450, task: 'Сон', note: '7 ч 30 мин', sleep: true, done: '', shiftMin: 0 }
+        ];
+      }
+
+      function makeWeekendPlan(dk) {
+        var isSun = dk === 'sun';
+        return [
+          { id: dk + '_1', start: 510, dur: 60, origStart: 510, origDur: 60, task: 'Подъём, завтрак, утренний уход', note: 'Мягкое утро', done: '', shiftMin: 0 },
+          { id: dk + '_2', start: 570, dur: 210, origStart: 570, origDur: 210, task: 'Домашка (3,5 ч)', note: 'Блоками 50 мин + 10 мин отдых', done: '', shiftMin: 0 },
+          { id: dk + '_3', start: 780, dur: 90, origStart: 780, origDur: 90, task: 'Обед + уборка (1 ч)', note: 'Восстановление и порядок', done: '', shiftMin: 0 },
+          { id: dk + '_4', start: 870, dur: 210, origStart: 870, origDur: 210, task: 'Домашка (3,5 ч)', note: isSun ? 'Итого 14 ч/нед' : 'Вторая часть домашки', done: '', shiftMin: 0 },
+          { id: dk + '_5', start: 1080, dur: 90, origStart: 1080, origDur: 90, task: 'Прогулка (1,5 ч)', note: 'Свежий воздух', done: '', shiftMin: 0 },
+          { id: dk + '_6', start: 1170, dur: 45, origStart: 1170, origDur: 45, task: isSun ? 'Ужин + сборы на понедельник' : 'Ужин + перерыв', note: 'Спокойный вечер', done: '', shiftMin: 0 },
+          { id: dk + '_7', start: 1215, dur: 120, origStart: 1215, origDur: 120, task: 'Проект / Код (2 ч)', note: 'JS и 3D-комната', code: true, done: '', shiftMin: 0 },
+          { id: dk + '_8', start: 1335, dur: 75, origStart: 1335, origDur: 75, task: 'Вечерний уход, отдых без экранов', note: 'Подготовка ко сну', done: '', shiftMin: 0 },
+          { id: dk + '_9', start: 1410, dur: isSun ? 420 : 540, origStart: 1410, origDur: isSun ? 420 : 540, task: isSun ? 'Сон (7 ч)' : 'Сон (9 ч)', note: isSun ? 'Отбой в 23:00' : 'Отбой до 00:00', sleep: true, done: '', shiftMin: 0 }
+        ];
+      }
+
+      function defaultWeekPlans() {
+        return {
+          mon: makeWeekdayPlan('mon'), tue: makeWeekdayPlan('tue'), wed: makeWeekdayPlan('wed'),
+          thu: makeWeekdayPlan('thu'), fri: makeWeekdayPlan('fri'), sat: makeWeekendPlan('sat'),
+          sun: makeWeekendPlan('sun')
+        };
+      }
+
+      function defaultLoftItems() {
+        return [
+          { type: 'rug', x: -0.3, z: 0.4, color: '#8b3a3a' },
+          { type: 'sofa', x: -1.35, z: -0.6, color: '#2b2522' },
+          { type: 'bed', x: 1.35, z: -0.8, color: '#3a322d' },
+          { type: 'curtain', x: 0, z: -1.72, color: '#141316' }
+        ];
+      }
+
+      var state = {
+        year: new Date().getFullYear(),
+        theme: 'dark',
+        tab: 'winter',
+        wsub: 'p1',
+        ssub: 'day',
+        selectedDay: currentDayKey(),
+        rule20: false,
+        dopCat: 'Все',
+        weekPlans: defaultWeekPlans(),
+        shiftUndoStack: {},
+        habits: [
+          { id: 'h1', text: 'Сон по режиму и подъём вовремя', done: '' },
+          { id: 'h2', text: 'Утренняя зарядка / растяжка', done: '' },
+          { id: 'h3', text: '3 главных приоритета дня', done: '' }
+        ],
+        goals: [
+          { id: 'g1', text: 'Собрать устойчивую зимнюю базу', done: false },
+          { id: 'g2', text: 'Регулярно развивать проект и 3D-лофт', done: false }
+        ],
+        pillars: [
+          { id: 'p_sleep', text: 'Опора 1: Сон без перегруза', done: '' },
+          { id: 'p_move', text: 'Опора 2: Мягкое движение и прогулки', done: '' },
+          { id: 'p_plan', text: 'Опора 3: Лёгкое планирование', done: '' }
+        ],
+        memories: [
+          { id: 'm1', text: 'Тёплый вечер с близкими или друзьями', done: false },
+          { id: 'm2', text: 'Зимний снимок или запись тёплого момента', done: false }
+        ],
+        dopamine: DOPAMINE_IDEAS.slice(),
+        marathons: [
+          {
+            id: 'mar_1',
+            icon: '💻',
+            title: '40 часов кода и 3D за 20 дней',
+            goal: 'Практика каждый день',
+            days: Array(20).fill(false)
+          }
+        ],
+        kcalGoal: 1900,
+        books: [
+          { id: 'b1', title: 'Атомные привычки', pages: 120 }
+        ],
+        achievements: [],
+        city: {
+          floor: 1,
+          yardPct: 0,
+          buildings: 1,
+          loftItems: defaultLoftItems()
+        },
+        logs: {}
+      };
+
+      var toastTimer = null;
+      function toast(msg) {
+        var el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+      }
+
+      function esc(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getLog(dk) {
+        if (!state.logs[dk]) {
+          state.logs[dk] = {
+            skinAm: {},
+            skinPm: {},
+            meals: [],
+            screenSiteMin: 0,
+            screenPhoneMin: 0,
+            studyMin: 0,
+            studyGoalDone: false
+          };
+        }
+        return state.logs[dk];
+      }
+
+      function save() {
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function load() {
+        try {
+          var raw = localStorage.getItem(STORE_KEY);
+          if (raw) {
+            var p = JSON.parse(raw);
+            for (var k in p) {
+              if (Object.prototype.hasOwnProperty.call(p, k)) state[k] = p[k];
+            }
+          }
+        } catch (e) {}
+        if (!state.weekPlans) state.weekPlans = defaultWeekPlans();
+        DAY_KEYS.forEach(function (dk) {
+          if (!Array.isArray(state.weekPlans[dk]) || !state.weekPlans[dk].length) {
+            state.weekPlans[dk] = (dk === 'sat' || dk === 'sun') ? makeWeekendPlan(dk) : makeWeekdayPlan(dk);
+          }
+        });
+        if (!DAY_KEYS.includes(state.selectedDay)) state.selectedDay = currentDayKey();
+        if (!Array.isArray(state.marathons)) state.marathons = [];
+        if (!state.city || !Array.isArray(state.city.loftItems)) {
+          state.city = { floor: 1, yardPct: 0, buildings: 1, loftItems: defaultLoftItems() };
+        }
+        getLog(todayKey());
+      }
+
+      function totalStudyHours() {
+        var totalMin = 0;
+        for (var dk in state.logs) {
+          if (Object.prototype.hasOwnProperty.call(state.logs, dk)) {
+            totalMin += Number(state.logs[dk].studyMin) || 0;
+          }
+        }
+        return totalMin / 60;
+      }
+
+      function housingTier(hrs) {
+        if (hrs < 1) return { name: 'Студия', range: '< 1 ч', desc: 'Первый уютный лофт. Набери 1 ч учёбы для перехода в однушку.' };
+        if (hrs < 2) return { name: 'Однушка', range: '1–2 ч', desc: 'Отдельная спальня и зона отдыха. Следующий уровень с 2 ч.' };
+        if (hrs < 4) return { name: 'Двушка', range: '2–4 ч', desc: 'Просторный лофт с рабочей зоной и гостиной.' };
+        if (hrs < 6) return { name: 'Трёшка', range: '4–6 ч', desc: 'Три зоны с тёплым светом, коврами и декором.' };
+        if (hrs < 8) return { name: 'Четырёшка', range: '6–8 ч', desc: 'Четыре продуманных пространства в стиле лофт.' };
+        return { name: 'Пятикомнатная квартира', range: '8+ ч', desc: 'Максимальный масштаб квартиры в тёмном лофте.' };
+      }
+
+      function dayStatus(dk) {
+        var lg = state.logs[dk];
+        var doneCount = 0;
+        if (lg) {
+          var amDone = Object.values(lg.skinAm || {}).filter(Boolean).length;
+          var pmDone = Object.values(lg.skinPm || {}).filter(Boolean).length;
+          if (amDone > 0 || pmDone > 0) doneCount++;
+          if ((lg.meals || []).length > 0) doneCount++;
+          if ((Number(lg.studyMin) || 0) >= MIN_STUDY_MIN) doneCount++;
+        }
+        var plan = state.weekPlans[currentDayKey()] || [];
+        var planDone = plan.filter(function (x) { return x.done === dk; }).length;
+        if (planDone > 0) doneCount++;
+
+        if (doneCount === 0) return 'none';
+        if (doneCount === 1) return 'one';
+        if (doneCount < 3) return 'part';
+        return 'full';
+      }
+
+      // Автосдвиг последующих слотов дня при досрочном завершении или изменении времени
+      function cascadeShiftDay(dayKey, idx, newDur) {
+        var list = state.weekPlans[dayKey];
+        if (!list || !list[idx]) return 0;
+        state.shiftUndoStack[dayKey] = JSON.parse(JSON.stringify(list));
+        var item = list[idx];
+        if (typeof newDur === 'number' && newDur >= 5) item.dur = newDur;
+
+        var cursor = item.start + item.dur;
+        var shifted = 0;
+        for (var i = idx + 1; i < list.length; i++) {
+          var next = list[i];
+          if (next.sleep) {
+            var wake = (next.origStart || next.start) + (next.origDur || next.dur);
+            if (cursor < wake) {
+              next.shiftMin = (next.shiftMin || 0) + (cursor - next.start);
+              next.start = cursor;
+              next.dur = Math.max(300, wake - cursor);
+            }
+            break;
+          }
+          if (next.done !== todayKey()) {
+            var delta = cursor - next.start;
+            if (delta !== 0) {
+              next.start = cursor;
+              next.shiftMin = (next.shiftMin || 0) + delta;
+              shifted++;
+            }
+          }
+          cursor = next.start + next.dur;
+        }
+        return shifted;
+      }
+
+      function applyRule20(enabled) {
+        var list = state.weekPlans[state.selectedDay];
+        if (!list) return;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].code) {
+            var target = enabled ? 25 : (list[i].origDur || 120);
+            cascadeShiftDay(state.selectedDay, i, target);
+          }
+        }
+      }
+
+      function canSettleOrAutoFill() {
+        var lg = getLog(todayKey());
+        return (Number(lg.studyMin) || 0) >= MIN_STUDY_MIN;
+      }
+
+      function autoPopulateLoftIfQualified() {
+        if (!canSettleOrAutoFill()) return false;
+        var palette = ['#8b3a3a', '#2b2522', '#4d647a', '#6b4c3b', '#3d5e4e', '#141316'];
+        var types = ['sofa', 'bed', 'curtain', 'rug', 'lamp'];
+        var nextType = types[state.city.loftItems.length % types.length];
+        var nextColor = palette[state.city.loftItems.length % palette.length];
+        state.city.loftItems.push({
+          type: nextType,
+          x: ((state.city.loftItems.length % 5) - 2) * 0.65,
+          z: ((Math.floor(state.city.loftItems.length / 5) % 3) - 1) * 0.65,
+          color: nextColor
+        });
+        return true;
+      }
+
+      // Интерактивный 3D-лофт на HTML5 Canvas (вращение пальцем / мышью)
+      var camYaw = 0.62;
+      var camPitch = 0.44;
+      var isDragging = false;
+      var lastPtrX = 0;
+      var lastPtrY = 0;
+
+      function project3D(x, y, z, w, h) {
+        var cosY = Math.cos(camYaw), sinY = Math.sin(camYaw);
+        var x1 = x * cosY - z * sinY;
+        var z1 = x * sinY + z * cosY;
+
+        var cosP = Math.cos(camPitch), sinP = Math.sin(camPitch);
+        var y2 = y * cosP - z1 * sinP;
+        var z2 = y * sinP + z1 * cosP;
+
+        var scale = 54;
+        return {
+          sx: w * 0.5 + x1 * scale,
+          sy: h * 0.56 - y2 * scale,
+          depth: z2
+        };
+      }
+
+      function drawPoly(ctx, pts3d, w, h, fill, stroke) {
+        var p = pts3d.map(function (pt) { return project3D(pt[0], pt[1], pt[2], w, h); });
+        ctx.beginPath();
+        ctx.moveTo(p[0].sx, p[0].sy);
+        for (var i = 1; i < p.length; i++) ctx.lineTo(p[i].sx, p[i].sy);
+        ctx.closePath();
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.2; ctx.stroke(); }
+      }
+
+      function drawBox3D(ctx, cx, cy, cz, sx, sy, sz, w, h, topCol, leftCol, rightCol) {
+        var hx = sx * 0.5, hy = sy * 0.5, hz = sz * 0.5;
+        var x0 = cx - hx, x1 = cx + hx;
+        var y0 = cy - hy, y1 = cy + hy;
+        var z0 = cz - hz, z1 = cz + hz;
+
+        var faces = [
+          {
+            d: project3D(cx, cy, z1, w, h).depth,
+            pts: [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]],
+            col: leftCol
+          },
+          {
+            d: project3D(x1, cy, cz, w, h).depth,
+            pts: [[x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1]],
+            col: rightCol
+          },
+          {
+            d: project3D(cx, y1, cz, w, h).depth,
+            pts: [[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]],
+            col: topCol
+          }
+        ];
+        faces.sort(function (a, b) { return b.d - a.d; });
+        faces.forEach(function (f) { drawPoly(ctx, f.pts, w, h, f.col, 'rgba(0,0,0,0.35)'); });
+      }
+
+      function renderLoft3D() {
+        try {
+          var canvas = document.getElementById('loft-canvas');
+          if (!canvas) return;
+          var rect = canvas.getBoundingClientRect();
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          var w = Math.max(280, rect.width || 340);
+          var h = Math.max(200, rect.height || 250);
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+
+          var ctx = canvas.getContext('2d');
+          ctx.save();
+          ctx.scale(dpr, dpr);
+
+          // Тёплый лофт-фон с подсветкой
+          var bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+          bgGrad.addColorStop(0, '#1c1815');
+          bgGrad.addColorStop(1, '#0f0d0c');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          // Бетонный пол и кирпичные/бетонные стены лофта
+          drawPoly(ctx, [[-2.4, 0, -2.0], [2.4, 0, -2.0], [2.4, 0, 2.0], [-2.4, 0, 2.0]], w, h, '#3a3531', '#221f1c');
+          drawPoly(ctx, [[-2.4, 0, -2.0], [2.4, 0, -2.0], [2.4, 2.1, -2.0], [-2.4, 2.1, -2.0]], w, h, '#5a382e', 'rgba(0,0,0,0.4)');
+          drawPoly(ctx, [[-2.4, 0, -2.0], [-2.4, 0, 2.0], [-2.4, 2.1, 2.0], [-2.4, 2.1, -2.0]], w, h, '#46423e', 'rgba(0,0,0,0.4)');
+
+          // Тёмная металлическая балка и картина в раме
+          drawBox3D(ctx, 0, 1.85, -1.9, 4.8, 0.14, 0.16, w, h, '#262423', '#1a1817', '#141212');
+          drawBox3D(ctx, -0.9, 1.15, -1.93, 0.85, 0.62, 0.06, w, h, '#c99658', '#8a5d32', '#6e4926');
+
+          // Мебель и ажурные кружевные шторы из состояния
+          var items = state.city.loftItems || [];
+          items.forEach(function (it) {
+            if (it.type === 'rug') {
+              drawPoly(ctx, [[it.x - 0.75, 0.02, it.z - 0.55], [it.x + 0.75, 0.02, it.z - 0.55], [it.x + 0.75, 0.02, it.z + 0.55], [it.x - 0.75, 0.02, it.z + 0.55]], w, h, it.color || '#8b3a3a', '#e6d5b8');
+            } else if (it.type === 'sofa') {
+              drawBox3D(ctx, it.x, 0.24, it.z, 1.05, 0.48, 0.65, w, h, it.color || '#2b2522', '#211c19', '#191513');
+              drawBox3D(ctx, it.x, 0.55, it.z - 0.24, 1.05, 0.24, 0.16, w, h, it.color || '#2b2522', '#211c19', '#191513');
+            } else if (it.type === 'bed') {
+              drawBox3D(ctx, it.x, 0.22, it.z, 1.15, 0.42, 1.35, w, h, '#e8dfd1', '#c7b8a3', '#a89882');
+              drawBox3D(ctx, it.x, 0.48, it.z - 0.55, 1.15, 0.45, 0.14, w, h, it.color || '#3a322d', '#2b2521', '#211c19');
+            } else if (it.type === 'curtain') {
+              // Тёмная ажурная занавеска с просветами
+              drawBox3D(ctx, it.x, 0.95, it.z, 1.4, 1.65, 0.05, w, h, 'rgba(24,22,26,0.78)', 'rgba(20,18,22,0.85)', 'rgba(15,13,17,0.85)');
+            } else {
+              // Тёплый торшер / декор
+              drawBox3D(ctx, it.x, 0.55, it.z, 0.24, 1.1, 0.24, w, h, '#f4be76', '#b87d3b', '#8c5d28');
+            }
+          });
+
+          ctx.restore();
+        } catch (e) {}
+      }
+
+      function bindLoftPointer() {
+        var canvas = document.getElementById('loft-canvas');
+        if (!canvas) return;
+        canvas.addEventListener('pointerdown', function (e) {
+          isDragging = true;
+          lastPtrX = e.clientX;
+          lastPtrY = e.clientY;
+        });
+        window.addEventListener('pointermove', function (e) {
+          if (!isDragging) return;
+          var dx = e.clientX - lastPtrX;
+          var dy = e.clientY - lastPtrY;
+          lastPtrX = e.clientX;
+          lastPtrY = e.clientY;
+          camYaw += dx * 0.012;
+          camPitch = Math.max(0.18, Math.min(1.05, camPitch + dy * 0.008));
+          renderLoft3D();
+        });
+        window.addEventListener('pointerup', function () { isDragging = false; });
+      }
+
+      // Рендер всех разделов
+      function renderAll() {
+        try {
+          document.documentElement.setAttribute('data-theme', state.theme);
+          document.getElementById('btn-theme').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+
+          var t = todayKey();
+          var lg = getLog(t);
+          var now = new Date();
+          document.getElementById('today-sub').textContent = DAY_FULL[currentDayKey()] + ' • ' + t;
+
+          // Вкладки и навигация
+          document.querySelectorAll('.view').forEach(function (v) {
+            v.classList.toggle('active', v.id === 'view-' + state.tab);
+          });
+          document.querySelectorAll('.nav-btn').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-tab') === state.tab);
+          });
+
+          // 1. Зима и антивыгорание
+          document.querySelectorAll('#winter-segs .seg-btn').forEach(function (b) {
+            var sub = b.getAttribute('data-wsub');
+            b.className = 'seg-btn' + (state.wsub === sub ? (sub === 'p2' ? ' active-berry' : sub === 'p3' || sub === 'burn' ? ' active-sage' : ' active-nordic') : '');
+          });
+
+          var hDone = state.habits.filter(function (h) { return h.done === t; }).length;
+          var pctDay = state.habits.length ? Math.round((hDone / state.habits.length) * 100) : 0;
+          document.getElementById('winter-day-pct').textContent = pctDay + '%';
+
+          var wEl = document.getElementById('winter-content');
+          if (state.wsub === 'p1') {
+            wEl.innerHTML =
+              '<div class="item-txt" style="margin-bottom:6px;">Этап 1 (1–21 дек): База и привычки (до 3)</div>' +
+              state.habits.map(function (h) {
+                var ok = h.done === t;
+                return '<div class="list-item"><button type="button" class="check-area" data-act="tog-habit" data-id="' + h.id + '">' +
+                  '<span class="chk ' + (ok ? 'done' : '') + '">✓</span><span class="item-txt ' + (ok ? 'done' : '') + '">' + esc(h.text) + '</span></button>' +
+                  '<button type="button" class="del-btn" data-act="del-habit" data-id="' + h.id + '">✕</button></div>';
+              }).join('') +
+              '<div class="input-row"><input type="text" class="inp" id="inp-habit" placeholder="Новая привычка (макс. 3)..." />' +
+              '<button type="button" class="btn btn-nordic" id="btn-add-habit">+</button></div>' +
+              '<div class="item-txt" style="margin:12px 0 6px;">Главные цели на зиму</div>' +
+              state.goals.map(function (g) {
+                return '<div class="list-item"><button type="button" class="check-area" data-act="tog-goal" data-id="' + g.id + '">' +
+                  '<span class="chk sage ' + (g.done ? 'done' : '') + '">✓</span><span class="item-txt ' + (g.done ? 'done' : '') + '">' + esc(g.text) + '</span></button></div>';
+              }).join('') +
+              '<div class="input-row"><input type="text" class="inp" id="inp-goal" placeholder="Добавить цель..." />' +
+              '<button type="button" class="btn btn-sage" id="btn-add-goal">+</button></div>';
+          } else if (state.wsub === 'p2') {
+            wEl.innerHTML =
+              '<div class="item-txt" style="margin-bottom:6px;">Этап 2 (21 дек – 11 янв): Праздники без отката</div>' +
+              '<p class="sub">Сохраняем постоянство в упрощённом виде и отдыхаем без чувства вины.</p>' +
+              state.pillars.map(function (p) {
+                var ok = p.done === t;
+                return '<div class="list-item"><button type="button" class="check-area" data-act="tog-pillar" data-id="' + p.id + '">' +
+                  '<span class="chk berry ' + (ok ? 'done' : '') + '">✓</span><span class="item-txt ' + (ok ? 'done' : '') + '">' + esc(p.text) + '</span></button></div>';
+              }).join('') +
+              '<div class="item-txt" style="margin:10px 0 6px;">Тёплые воспоминания</div>' +
+              state.memories.map(function (m) {
+                return '<div class="list-item"><button type="button" class="check-area" data-act="tog-mem" data-id="' + m.id + '">' +
+                  '<span class="chk berry ' + (m.done ? 'done' : '') + '">✓</span><span class="item-txt ' + (m.done ? 'done' : '') + '">' + esc(m.text) + '</span></button></div>';
+              }).join('');
+          } else if (state.wsub === 'p3') {
+            var cats = ['Все', 'Свидание с собой', 'Впечатления', 'Творчество', 'Движение'];
+            var filtered = state.dopCat === 'Все' ? state.dopamine : state.dopamine.filter(function (d) { return d.cat === state.dopCat; });
+            wEl.innerHTML =
+              '<div class="item-txt" style="margin-bottom:6px;">Этап 3 (11 янв – 23 фев): Дофаминовое меню</div>' +
+              '<div class="seg-row" id="dop-cats">' +
+              cats.map(function (c) {
+                return '<button type="button" class="seg-btn ' + (state.dopCat === c ? 'active-sage' : '') + '" data-dcat="' + esc(c) + '">' + esc(c) + '</button>';
+              }).join('') + '</div>' +
+              filtered.map(function (d) {
+                return '<div class="list-item"><button type="button" class="check-area" data-act="tog-dop" data-id="' + d.id + '">' +
+                  '<span class="chk sage ' + (d.done ? 'done' : '') + '">✓</span><div><div class="item-txt ' + (d.done ? 'done' : '') + '">' + esc(d.txt) + '</div>' +
+                  '<div class="item-note">' + esc(d.cat) + '</div></div></button></div>';
+              }).join('') +
+              '<div class="input-row"><input type="text" class="inp" id="inp-dop" placeholder="Своя идея для дофаминового меню..." />' +
+              '<button type="button" class="btn btn-sage" id="btn-add-dop">+</button></div>';
+          } else {
+            wEl.innerHTML =
+              '<div class="item-txt" style="margin-bottom:6px;">Советы по борьбе с выгоранием</div>' +
+              BURNOUT_TIPS.map(function (tip) {
+                return '<div class="list-item"><div><div class="item-txt">' + esc(tip.t) + '</div><div class="item-note">' + esc(tip.d) + '</div></div></div>';
+              }).join('') +
+              '<button type="button" class="btn btn-sage" id="btn-breath" style="width:100%;margin-top:6px;">🌬️ Дыхательная пауза (4-4-6)</button>';
+          }
+
+          // 2. 7-дневный планер с автосдвигом времени
+          var rBtn = document.getElementById('btn-rule20');
+          rBtn.textContent = 'Правило 20%: ' + (state.rule20 ? 'ВКЛ' : 'ВЫКЛ');
+          var realToday = currentDayKey();
+          document.getElementById('sched-day-label').textContent = DAY_FULL[state.selectedDay] + (state.selectedDay === realToday ? ' • Сегодня' : '');
+
+          document.getElementById('sched-day-pills').innerHTML = DAY_KEYS.map(function (dk) {
+            var cls = 'day-pill' + (dk === state.selectedDay ? ' active' : '') + (dk === realToday ? ' today-mark' : '');
+            return '<button type="button" class="' + cls + '" data-act="pick-day" data-id="' + dk + '">' + DAY_SHORT[dk] + '</button>';
+          }).join('');
+
+          var dayList = state.weekPlans[state.selectedDay] || [];
+          var sleepSlot = dayList.find(function (x) { return x.sleep; });
+          var savedTotal = sleepSlot ? Math.max(0, (sleepSlot.origStart || sleepSlot.start) - sleepSlot.start) : 0;
+          document.getElementById('shift-summary-text').textContent = savedTotal > 0
+            ? '⚡ Сдвинуто и сэкономлено: ' + savedTotal + ' мин'
+            : 'Резерв времени: 0 мин';
+
+          document.querySelectorAll('#sched-segs .seg-btn').forEach(function (b) {
+            b.classList.toggle('active-nordic', b.getAttribute('data-ssub') === state.ssub);
+          });
+
+          var scEl = document.getElementById('schedule-content');
+          if (state.ssub === 'day') {
+            scEl.innerHTML = dayList.map(function (w, idx) {
+              var ok = w.done === t;
+              var span = fromMins(w.start) + ' – ' + fromMins(w.start + w.dur);
+              var sh = Number(w.shiftMin) || 0;
+              var badge = sh !== 0 ? ' <span class="pill pill-sage">сдвиг ' + (sh > 0 ? '+' + sh : sh) + ' мин</span>' : '';
+              var btns = w.sleep ? '' :
+                '<div class="sched-actions">' +
+                '<button type="button" class="mini-btn accent" data-act="done-now" data-idx="' + idx + '">⚡ Сделано сейчас</button>' +
+                '<button type="button" class="mini-btn" data-act="minus-min" data-idx="' + idx + '" data-m="15">−15 мин</button>' +
+                '<button type="button" class="mini-btn" data-act="minus-min" data-idx="' + idx + '" data-m="30">−30 мин</button>' +
+                '<button type="button" class="mini-btn" data-act="edit-time" data-idx="' + idx + '">✏️ Время</button>' +
+                '</div>';
+
+              return '<div class="sched-card ' + (sh !== 0 ? 'shifted' : '') + '">' +
+                '<button type="button" class="check-area" data-act="tog-sched" data-idx="' + idx + '">' +
+                '<span class="chk sage ' + (ok ? 'done' : '') + '">✓</span>' +
+                '<div><div><span class="pill pill-nordic">' + span + '</span> <span class="item-note" style="display:inline;">(' + w.dur + ' мин)</span>' + badge + '</div>' +
+                '<div class="item-txt ' + (ok ? 'done' : '') + '" style="margin-top:4px;">' + esc(w.task) + '</div>' +
+                '<div class="item-note">' + esc(w.note || '') + '</div></div></button>' + btns + '</div>';
+            }).join('');
+          } else if (state.ssub === 'tools') {
+            scEl.innerHTML =
+              '<div class="item-txt" style="margin-bottom:6px;">Добавить дело в ' + DAY_FULL[state.selectedDay] + '</div>' +
+              '<div class="input-row">' +
+              '<input type="time" class="inp inp-sm" id="inp-sc-start" value="18:00" style="flex:0 0 98px;" />' +
+              '<input type="number" inputmode="numeric" class="inp inp-sm" id="inp-sc-dur" value="40" placeholder="Мин" />' +
+              '</div>' +
+              '<div class="input-row">' +
+              '<input type="text" class="inp" id="inp-sc-task" placeholder="Название дела..." />' +
+              '<button type="button" class="btn btn-nordic" id="btn-add-sc">Добавить</button>' +
+              '</div>' +
+              '<div class="item-txt" style="margin:12px 0 6px;">Скопировать день в:</div>' +
+              '<div class="day-pills">' +
+              DAY_KEYS.filter(function (dk) { return dk !== state.selectedDay; }).map(function (dk) {
+                return '<button type="button" class="day-pill" data-act="copy-day" data-id="' + dk + '">→ ' + DAY_SHORT[dk] + '</button>';
+              }).join('') + '</div>';
+          } else {
+            scEl.innerHTML = BALANCE_ROWS.map(function (r) {
+              return '<div class="list-item"><div class="item-txt">' + esc(r[0]) + '</div><div class="item-note" style="text-align:right;max-width:58%;">' + esc(r[1]) + '</div></div>';
+            }).join('');
+          }
+
+          // 3. Марафоны на 20 дней
+          document.getElementById('marathon-count-badge').textContent = String(state.marathons.length);
+          document.getElementById('marathons-list').innerHTML = state.marathons.map(function (m) {
+            var days = Array.isArray(m.days) ? m.days : Array(20).fill(false);
+            var cnt = days.filter(Boolean).length;
+            var pct = Math.round((cnt / 20) * 100);
+            return '<div class="card">' +
+              '<div class="card-head"><div><span class="pill pill-sage">' + cnt + '/20 (' + pct + '%)</span>' +
+              '<h3 class="sec-title">' + esc(m.icon || '🎯') + ' ' + esc(m.title) + '</h3></div>' +
+              '<button type="button" class="del-btn" data-act="del-mar" data-id="' + m.id + '">✕</button></div>' +
+              '<p class="sub">' + esc(m.goal || '') + '</p>' +
+              '<div class="prog-bar"><div class="prog-fill" style="width:' + pct + '%;background:var(--sage);"></div></div>' +
+              '<div class="marathon-grid">' +
+              days.map(function (chk, di) {
+                return '<button type="button" class="m-day-btn ' + (chk ? 'checked' : '') + '" data-act="tog-mar-day" data-id="' + m.id + '" data-d="' + di + '">' +
+                  '<span>' + (chk ? '☑' : '☐') + '</span><span>День ' + (di + 1) + '</span></button>';
+              }).join('') + '</div></div>';
+          }).join('');
+
+          // 4. Рутина: уход за лицом, калории, книги, экранное время
+          var amCnt = SKIN_AM.filter(function (s) { return !!lg.skinAm[s.id]; }).length;
+          var pmCnt = SKIN_PM.filter(function (s) { return !!lg.skinPm[s.id]; }).length;
+          document.getElementById('skin-badge').textContent = (amCnt + pmCnt) + '/8';
+
+          document.getElementById('skin-am-list').innerHTML = SKIN_AM.map(function (s) {
+            var ok = !!lg.skinAm[s.id];
+            return '<div class="list-item"><button type="button" class="check-area" data-act="tog-am" data-id="' + s.id + '">' +
+              '<span class="chk sage ' + (ok ? 'done' : '') + '">✓</span><div><div class="item-txt ' + (ok ? 'done' : '') + '">' + esc(s.name) + '</div>' +
+              '<div class="item-note">' + esc(s.hint) + '</div></div></button></div>';
+          }).join('');
+
+          document.getElementById('skin-pm-list').innerHTML = SKIN_PM.map(function (s) {
+            var ok = !!lg.skinPm[s.id];
+            return '<div class="list-item"><button type="button" class="check-area" data-act="tog-pm" data-id="' + s.id + '">' +
+              '<span class="chk berry ' + (ok ? 'done' : '') + '">✓</span><div><div class="item-txt ' + (ok ? 'done' : '') + '">' + esc(s.name) + '</div>' +
+              '<div class="item-note">' + esc(s.hint) + '</div></div></button></div>';
+          }).join('');
+
+          var meals = lg.meals || [];
+          var kcalSum = meals.reduce(function (acc, item) { return acc + (Number(item.kcal) || 0); }, 0);
+          var goalKcal = Number(state.kcalGoal) || 1900;
+          document.getElementById('kcal-badge').textContent = kcalSum + ' / ' + goalKcal + ' ккал';
+          document.getElementById('kcal-bar').style.width = Math.min(100, Math.round((kcalSum / goalKcal) * 100)) + '%';
+          document.getElementById('meals-list').innerHTML = meals.map(function (item, idx) {
+            return '<div class="list-item"><div class="item-txt">' + esc(item.name) + '</div>' +
+              '<div style="display:flex;align-items:center;gap:6px;"><span class="pill pill-amber">' + item.kcal + ' ккал</span>' +
+              '<button type="button" class="del-btn" data-act="del-meal" data-idx="' + idx + '">✕</button></div></div>';
+          }).join('');
+
+          var totalPages = state.books.reduce(function (a, b) { return a + (Number(b.pages) || 0); }, 0);
+          document.getElementById('books-total-badge').textContent = totalPages + ' стр.';
+          document.getElementById('books-list').innerHTML = state.books.map(function (bk) {
+            return '<div class="list-item"><div><div class="item-txt">' + esc(bk.title) + '</div>' +
+              '<div class="item-note">Прочитано: ' + (Number(bk.pages) || 0) + ' стр.</div></div>' +
+              '<button type="button" class="mini-btn accent" data-act="add-10p" data-id="' + bk.id + '">+10 стр.</button></div>';
+          }).join('');
+
+          var siteMin = Number(lg.screenSiteMin) || 0;
+          var phoneMin = Number(lg.screenPhoneMin) || 0;
+          document.getElementById('screen-live-min').textContent = siteMin + ' м';
+          document.getElementById('screen-phone-min').textContent = phoneMin + ' м';
+          document.getElementById('screen-badge').textContent = (siteMin + phoneMin) + ' мин';
+
+          // 5. Учёба и достижения
+          var sMin = Number(lg.studyMin) || 0;
+          document.getElementById('study-today-badge').textContent = 'Сегодня: ' + sMin + ' мин';
+          document.getElementById('study-gate-note').textContent = sMin >= MIN_STUDY_MIN
+            ? '✅ Минимум 60 мин за сегодня выполнен! Заселение и автонаполнение 3D-лофта открыты.'
+            : '🔒 Нужно ещё ' + (MIN_STUDY_MIN - sMin) + ' мин учёбы сегодня для автонаполнения и заселения.';
+
+          document.getElementById('ach-count-badge').textContent = String(state.achievements.length);
+          document.getElementById('ach-list').innerHTML = state.achievements.length === 0
+            ? '<p class="sub" style="margin:0;">Пока нет сохранённых достижений.</p>'
+            : state.achievements.map(function (a) {
+              return '<div class="list-item" style="flex-direction:column;align-items:stretch;">' +
+                '<div><span class="pill pill-sage">' + esc(a.date) + ' • ' + a.mins + ' мин</span>' +
+                '<div class="item-txt" style="margin-top:4px;">' + esc(a.title) + '</div></div>' +
+                (a.photo ? '<img class="ach-photo" src="' + a.photo + '" alt="Достижение" />' : '') +
+                '</div>';
+            }).join('');
+
+          // 6. 3D-лофт и 16-этажный город
+          var hrs = totalStudyHours();
+          var tier = housingTier(hrs);
+          document.getElementById('apt-tier-title').textContent = tier.name + ' (' + tier.range + ')';
+          document.getElementById('apt-tier-desc').textContent = tier.desc;
+          document.getElementById('loft-items-badge').textContent = (state.city.loftItems || []).length + ' предметов';
+          document.getElementById('settle-lock-status').textContent = canSettleOrAutoFill()
+            ? '✅ Дневной таймер от 60 мин выполнен — можно заселять и обновлять лофт.'
+            : '🔒 Заселение заблокировано: выполни таймер минимум на 60 мин за сегодня.';
+
+          var fl = Number(state.city.floor) || 1;
+          var yd = Number(state.city.yardPct) || 0;
+          var bld = Number(state.city.buildings) || 1;
+          document.getElementById('city-stage-badge').textContent = 'Этаж ' + fl + ' / 16 • Дом #' + bld;
+          document.getElementById('city-prog-bar').style.width = Math.min(100, Math.round((fl / 16) * 100)) + '%';
+          document.getElementById('city-floors-val').textContent = fl + '/16';
+          document.getElementById('city-yard-val').textContent = yd + '%';
+          document.getElementById('city-blocks-val').textContent = String(bld);
+
+          renderLoft3D();
+
+          // 7. Календарь статусов и статистика за месяц и год
+          var yr = now.getFullYear();
+          var mo = now.getMonth();
+          var monthNames = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+          document.getElementById('cal-month-label').textContent = monthNames[mo] + ' ' + yr;
+
+          var firstDow = new Date(yr, mo, 1).getDay();
+          var offset = firstDow === 0 ? 6 : firstDow - 1;
+          var daysInMonth = new Date(yr, mo + 1, 0).getDate();
+
+          var calHtml = '';
+          for (var sp = 0; sp < offset; sp++) calHtml += '<div></div>';
+
+          var monthFullCnt = 0;
+          var monthStudyMin = 0;
+          for (var d = 1; d <= daysInMonth; d++) {
+            var dk = yr + '-' + pad2(mo + 1) + '-' + pad2(d);
+            var st = dayStatus(dk);
+            if (st === 'full') monthFullCnt++;
+            if (state.logs[dk]) monthStudyMin += Number(state.logs[dk].studyMin) || 0;
+            calHtml += '<div class="cal-day st-' + st + '">' + d + '</div>';
+          }
+          document.getElementById('cal-grid').innerHTML = calHtml;
+
+          var yearFullCnt = 0;
+          var yearStudyMin = 0;
+          for (var kLog in state.logs) {
+            if (Object.prototype.hasOwnProperty.call(state.logs, kLog) && kLog.indexOf(yr + '-') === 0) {
+              if (dayStatus(kLog) === 'full') yearFullCnt++;
+              yearStudyMin += Number(state.logs[kLog].studyMin) || 0;
+            }
+          }
+
+          document.getElementById('stat-month-full').textContent = String(monthFullCnt);
+          document.getElementById('stat-month-study').textContent = (monthStudyMin / 60).toFixed(1) + ' ч';
+          document.getElementById('stat-year-full').textContent = String(yearFullCnt);
+          document.getElementById('stat-year-study').textContent = (yearStudyMin / 60).toFixed(1) + ' ч';
+        } catch (err) {}
+      }
+
+      // Логика таймера
+      var timerSec = 60 * 60;
+      var timerInterval = null;
+
+      function updateTimerView() {
+        var m = Math.floor(timerSec / 60);
+        var s = timerSec % 60;
+        var el = document.getElementById('timer-display');
+        if (el) el.textContent = pad2(m) + ':' + pad2(s);
+      }
+
+      function completeStudySession(mins) {
+        var t = todayKey();
+        var lg = getLog(t);
+        lg.studyMin = (Number(lg.studyMin) || 0) + mins;
+
+        if (mins >= MIN_STUDY_MIN) {
+          lg.studyGoalDone = true;
+          var added = autoPopulateLoftIfQualified();
+          if (added) {
+            toast('🎉 Сессия ' + mins + ' мин засчитана! 3D-лофт автоматически пополнен.');
+          }
+        } else {
+          toast('Засчитано ' + mins + ' мин. Для автонаполнения комнаты нужно от 60 мин.');
+        }
+        save();
+        renderAll();
+      }
+
+      function showYearSummaryModal() {
+        var yr = state.year || new Date().getFullYear();
+        var html = '<h2 class="sec-title">🏆 Итоги года (' + yr + ')</h2>' +
+          '<p class="sub">Сводка твоих достижений за год. После подтверждения прогресс города и этажей обновится на новый год.</p>' +
+          '<div class="list-item"><div class="item-txt">Построено домов в городе</div><span class="pill pill-nordic">' + (state.city.buildings || 1) + '</span></div>' +
+          '<div class="list-item"><div class="item-txt">Достижений с целями</div><span class="pill pill-sage">' + state.achievements.length + '</span></div>' +
+          '<div class="list-item"><div class="item-txt">Всего часов учёбы</div><span class="pill pill-amber">' + totalStudyHours().toFixed(1) + ' ч</span></div>' +
+          '<div class="grid-2" style="margin-top:12px;">' +
+          '<button type="button" class="btn btn-soft" id="btn-close-modal">Закрыть</button>' +
+          '<button type="button" class="btn btn-amber" id="btn-confirm-year-reset">Новый год</button>' +
+          '</div>';
+        document.getElementById('modal-body').innerHTML = html;
+        document.getElementById('modal-bg').classList.add('open');
+      }
+
+      // Обработчики событий
+      document.getElementById('btn-theme').addEventListener('click', function () {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        save();
+        renderAll();
+      });
+
+      document.getElementById('btn-year-summary').addEventListener('click', showYearSummaryModal);
+      document.getElementById('btn-trigger-year-reset').addEventListener('click', showYearSummaryModal);
+
+      document.querySelectorAll('.nav-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.tab = b.getAttribute('data-tab');
+          save();
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('#winter-segs .seg-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.wsub = b.getAttribute('data-wsub');
+          save();
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('#sched-segs .seg-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.ssub = b.getAttribute('data-ssub');
+          save();
+          renderAll();
+        });
+      });
+
+      document.getElementById('btn-rule20').addEventListener('click', function () {
+        state.rule20 = !state.rule20;
+        applyRule20(state.rule20);
+        save();
+        renderAll();
+      });
+
+      document.getElementById('btn-undo-shift').addEventListener('click', function () {
+        var snap = state.shiftUndoStack[state.selectedDay];
+        if (!snap) { toast('Нет сдвига для отката'); return; }
+        state.weekPlans[state.selectedDay] = snap;
+        delete state.shiftUndoStack[state.selectedDay];
+        save();
+        renderAll();
+        toast('Сдвиг времени отменён');
+      });
+
+      document.getElementById('btn-reset-day-sched').addEventListener('click', function () {
+        var dk = state.selectedDay;
+        state.weekPlans[dk] = (dk === 'sat' || dk === 'sun') ? makeWeekendPlan(dk) : makeWeekdayPlan(dk);
+        delete state.shiftUndoStack[dk];
+        save();
+        renderAll();
+        toast('Расписание дня сброшено');
+      });
+
+      document.querySelectorAll('#preset-min-row .seg-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          var m = parseInt(b.getAttribute('data-mins'), 10) || 60;
+          timerSec = m * 60;
+          document.querySelectorAll('#preset-min-row .seg-btn').forEach(function (x) { x.classList.remove('active-nordic'); });
+          b.classList.add('active-nordic');
+          updateTimerView();
+        });
+      });
+
+      document.getElementById('btn-timer-start').addEventListener('click', function () {
+        if (timerInterval) return;
+        timerInterval = setInterval(function () {
+          if (timerSec > 0) {
+            timerSec--;
+            updateTimerView();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            completeStudySession(60);
+            timerSec = 60 * 60;
+            updateTimerView();
+          }
+        }, 1000);
+        toast('Таймер запущен');
+      });
+
+      document.getElementById('btn-timer-pause').addEventListener('click', function () {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        toast('Пауза');
+      });
+
+      document.getElementById('btn-timer-done').addEventListener('click', function () {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        var elapsedMin = Math.max(1, Math.round((3600 - timerSec) / 60));
+        if (elapsedMin < 5) elapsedMin = 60;
+        completeStudySession(elapsedMin);
+        timerSec = 60 * 60;
+        updateTimerView();
+      });
+
+      document.getElementById('btn-save-ach').addEventListener('click', function () {
+        var title = document.getElementById('inp-ach-title').value.trim();
+        var fileInput = document.getElementById('inp-ach-photo');
+        if (!title) { toast('Напиши, что сделала'); return; }
+
+        function pushAch(photoData) {
+          state.achievements.unshift({
+            id: 'ach_' + Date.now(),
+            date: todayKey(),
+            mins: Number(getLog(todayKey()).studyMin) || 60,
+            title: title,
+            photo: photoData || ''
+          });
+          document.getElementById('inp-ach-title').value = '';
+          fileInput.value = '';
+          save();
+          renderAll();
+          toast('Достижение добавлено!');
+        }
+
+        if (fileInput.files && fileInput.files[0]) {
+          var reader = new FileReader();
+          reader.onload = function (ev) { pushAch(ev.target.result); };
+          reader.readAsDataURL(fileInput.files[0]);
+        } else {
+          pushAch('');
+        }
+      });
+
+      document.getElementById('btn-settle-here').addEventListener('click', function () {
+        if (!canSettleOrAutoFill()) {
+          toast('Сначала выполни таймер минимум на 60 мин за сегодня!');
+          return;
+        }
+        autoPopulateLoftIfQualified();
+        save();
+        renderAll();
+        toast('3D-лофт обновлён и заселён!');
+      });
+
+      document.getElementById('btn-reset-cam').addEventListener('click', function () {
+        camYaw = 0.62;
+        camPitch = 0.44;
+        renderLoft3D();
+      });
+
+      document.getElementById('btn-build-next').addEventListener('click', function () {
+        if (!canSettleOrAutoFill()) {
+          toast('Строительство доступно после таймера от 60 мин за сегодня');
+          return;
+        }
+        if (state.city.floor < 16) {
+          state.city.floor++;
+          toast('Построен этаж ' + state.city.floor + ' из 16!');
+        } else if (state.city.yardPct < 100) {
+          state.city.yardPct = Math.min(100, state.city.yardPct + 25);
+          toast('Обустройство двора: ' + state.city.yardPct + '%');
+        } else {
+          state.city.buildings++;
+          state.city.floor = 1;
+          state.city.yardPct = 0;
+          toast('Новый дом #' + state.city.buildings + ' в городе!');
+        }
+        save();
+        renderAll();
+      });
+
+      document.getElementById('btn-add-meal').addEventListener('click', function () {
+        var name = document.getElementById('inp-meal-name').value.trim();
+        var kcal = parseInt(document.getElementById('inp-meal-kcal').value, 10) || 0;
+        if (!name || kcal <= 0) { toast('Укажи блюдо и ккал'); return; }
+        getLog(todayKey()).meals.push({ name: name, kcal: kcal });
+        document.getElementById('inp-meal-name').value = '';
+        document.getElementById('inp-meal-kcal').value = '';
+        save();
+        renderAll();
+      });
+
+      document.getElementById('btn-save-kcal-goal').addEventListener('click', function () {
+        var g = parseInt(document.getElementById('inp-kcal-goal').value, 10);
+        if (g >= 800 && g <= 6000) {
+          state.kcalGoal = g;
+          document.getElementById('inp-kcal-goal').value = '';
+          save();
+          renderAll();
+          toast('Норма ккал обновлена: ' + g);
+        }
+      });
+
+      document.getElementById('btn-add-book').addEventListener('click', function () {
+        var title = document.getElementById('inp-book-title').value.trim();
+        var pages = parseInt(document.getElementById('inp-book-pages').value, 10) || 0;
+        if (!title) { toast('Введи название книги'); return; }
+        state.books.unshift({ id: 'bk_' + Date.now(), title: title, pages: Math.max(0, pages) });
+        document.getElementById('inp-book-title').value = '';
+        document.getElementById('inp-book-pages').value = '';
+        save();
+        renderAll();
+      });
+
+      document.getElementById('btn-add-phone-min').addEventListener('click', function () {
+        var m = parseInt(document.getElementById('inp-phone-min').value, 10) || 0;
+        if (m <= 0) { toast('Введи минуты с iPhone'); return; }
+        var lg = getLog(todayKey());
+        lg.screenPhoneMin = (Number(lg.screenPhoneMin) || 0) + m;
+        document.getElementById('inp-phone-min').value = '';
+        save();
+        renderAll();
+        toast('Добавлено ' + m + ' мин экранного времени');
+      });
+
+      document.getElementById('btn-add-marathon').addEventListener('click', function () {
+        var title = document.getElementById('inp-m-title').value.trim();
+        var icon = document.getElementById('inp-m-icon').value.trim() || '🎯';
+        var goal = document.getElementById('inp-m-goal').value.trim() || 'Цель на каждый день';
+        if (!title) { toast('Введи название марафона'); return; }
+        state.marathons.unshift({ id: 'mar_' + Date.now(), icon: icon, title: title, goal: goal, days: Array(20).fill(false) });
+        document.getElementById('inp-m-title').value = '';
+        document.getElementById('inp-m-goal').value = '';
+        save();
+        renderAll();
+      });
+
+      document.addEventListener('click', function (e) {
+        if (e.target && e.target.id === 'btn-close-modal') {
+          document.getElementById('modal-bg').classList.remove('open');
+          return;
+        }
+        if (e.target && e.target.id === 'btn-confirm-year-reset') {
+          state.year = (state.year || new Date().getFullYear()) + 1;
+          state.city = { floor: 1, yardPct: 0, buildings: 1, loftItems: defaultLoftItems() };
+          document.getElementById('modal-bg').classList.remove('open');
+          save();
+          renderAll();
+          toast('Прогресс года обновлён! Новый год начат.');
+          return;
+        }
+        if (e.target && e.target.id === 'btn-breath') {
+          toast('Вдох 4 сек • Задержка 4 сек • Выдох 6 сек');
+          return;
+        }
+        if (e.target && e.target.id === 'btn-add-habit') {
+          var v = document.getElementById('inp-habit').value.trim();
+          if (!v) return;
+          if (state.habits.length >= 3) { toast('Достаточно до 3 привычек на старт'); return; }
+          state.habits.push({ id: 'h_' + Date.now(), text: v, done: '' });
+          document.getElementById('inp-habit').value = '';
+          save(); renderAll(); return;
+        }
+        if (e.target && e.target.id === 'btn-add-goal') {
+          var gv = document.getElementById('inp-goal').value.trim();
+          if (!gv) return;
+          state.goals.push({ id: 'g_' + Date.now(), text: gv, done: false });
+          document.getElementById('inp-goal').value = '';
+          save(); renderAll(); return;
+        }
+        if (e.target && e.target.id === 'btn-add-dop') {
+          var dv = document.getElementById('inp-dop').value.trim();
+          if (!dv) return;
+          state.dopamine.unshift({ id: 'd_' + Date.now(), cat: state.dopCat === 'Все' ? 'Впечатления' : state.dopCat, txt: dv, done: false });
+          document.getElementById('inp-dop').value = '';
+          save(); renderAll(); return;
+        }
+        if (e.target && e.target.id === 'btn-add-sc') {
+          var st = toMins(document.getElementById('inp-sc-start').value || '18:00');
+          var dr = Math.max(5, parseInt(document.getElementById('inp-sc-dur').value, 10) || 30);
+          var tk = document.getElementById('inp-sc-task').value.trim();
+          if (!tk) { toast('Введи название дела'); return; }
+          var lst = state.weekPlans[state.selectedDay];
+          state.shiftUndoStack[state.selectedDay] = JSON.parse(JSON.stringify(lst));
+          lst.push({ id: 'sc_' + Date.now(), start: st, dur: dr, origStart: st, origDur: dr, task: tk, note: 'Добавлено', done: '', shiftMin: 0 });
+          lst.sort(function (a, b) { return a.start - b.start; });
+          var pos = lst.findIndex(function (x) { return x.start === st && x.task === tk; });
+          if (pos >= 0) cascadeShiftDay(state.selectedDay, pos, dr);
+          state.ssub = 'day';
+          save(); renderAll();
+          toast('Дело добавлено и время пересчитано');
+          return;
+        }
+        if (e.target && e.target.id === 'btn-save-time-modal') {
+          var idxEd = parseInt(e.target.getAttribute('data-idx'), 10);
+          var lstEd = state.weekPlans[state.selectedDay];
+          if (lstEd && lstEd[idxEd]) {
+            var nStart = toMins(document.getElementById('ed-start-inp').value);
+            var nDur = Math.max(5, parseInt(document.getElementById('ed-dur-inp').value, 10) || lstEd[idxEd].dur);
+            lstEd[idxEd].shiftMin = (lstEd[idxEd].shiftMin || 0) + (nStart - lstEd[idxEd].start);
+            lstEd[idxEd].start = nStart;
+            cascadeShiftDay(state.selectedDay, idxEd, nDur);
+            document.getElementById('modal-bg').classList.remove('open');
+            save(); renderAll();
+            toast('Время обновлено и сдвинуто');
+          }
+          return;
+        }
+
+        var mp = e.target.closest('#marathon-presets-row .seg-btn');
+        if (mp) {
+          var pr = MARATHON_PRESETS[mp.getAttribute('data-mpreset')];
+          if (pr) {
+            state.marathons.unshift({ id: 'mar_' + Date.now(), icon: pr.icon, title: pr.title, goal: pr.goal, days: Array(20).fill(false) });
+            save(); renderAll(); toast('Марафон добавлен');
+          }
+          return;
+        }
+
+        var dc = e.target.closest('#dop-cats .seg-btn');
+        if (dc) {
+          state.dopCat = dc.getAttribute('data-dcat');
+          save(); renderAll(); return;
+        }
+
+        var actEl = e.target.closest('[data-act]');
+        if (!actEl) return;
+        var act = actEl.getAttribute('data-act');
+        var id = actEl.getAttribute('data-id');
+        var t = todayKey();
+        var lg = getLog(t);
+
+        if (act === 'tog-habit') {
+          state.habits.forEach(function (h) { if (h.id === id) h.done = h.done === t ? '' : t; });
+        } else if (act === 'del-habit') {
+          state.habits = state.habits.filter(function (h) { return h.id !== id; });
+        } else if (act === 'tog-goal') {
+          state.goals.forEach(function (g) { if (g.id === id) g.done = !g.done; });
+        } else if (act === 'tog-pillar') {
+          state.pillars.forEach(function (p) { if (p.id === id) p.done = p.done === t ? '' : t; });
+        } else if (act === 'tog-mem') {
+          state.memories.forEach(function (m) { if (m.id === id) m.done = !m.done; });
+        } else if (act === 'tog-dop') {
+          state.dopamine.forEach(function (d) { if (d.id === id) d.done = !d.done; });
+        } else if (act === 'pick-day') {
+          state.selectedDay = id;
+        } else if (act === 'tog-sched') {
+          var i1 = parseInt(actEl.getAttribute('data-idx'), 10);
+          var l1 = state.weekPlans[state.selectedDay];
+          if (l1 && l1[i1]) l1[i1].done = l1[i1].done === t ? '' : t;
+        } else if (act === 'done-now') {
+          var i2 = parseInt(actEl.getAttribute('data-idx'), 10);
+          var l2 = state.weekPlans[state.selectedDay];
+          if (l2 && l2[i2]) {
+            var now = new Date();
+            var nowM = now.getHours() * 60 + now.getMinutes();
+            var it2 = l2[i2];
+            it2.done = t;
+            if (nowM > it2.start && nowM < it2.start + it2.dur) {
+              var saved = (it2.start + it2.dur) - nowM;
+              cascadeShiftDay(state.selectedDay, i2, Math.max(5, nowM - it2.start));
+              toast('⚡ Сэкономлено ' + saved + ' мин, график сдвинут');
+            } else {
+              toast('Отмечено выполненным');
+            }
+          }
+        } else if (act === 'minus-min') {
+          var i3 = parseInt(actEl.getAttribute('data-idx'), 10);
+          var mSub = parseInt(actEl.getAttribute('data-m'), 10) || 15;
+          var l3 = state.weekPlans[state.selectedDay];
+          if (l3 && l3[i3]) {
+            l3[i3].done = t;
+            cascadeShiftDay(state.selectedDay, i3, Math.max(10, l3[i3].dur - mSub));
+            toast('⚡ Сдвинуто на ' + mSub + ' мин раньше');
+          }
+        } else if (act === 'edit-time') {
+          var i4 = parseInt(actEl.getAttribute('data-idx'), 10);
+          var l4 = state.weekPlans[state.selectedDay];
+          if (l4 && l4[i4]) {
+            var it4 = l4[i4];
+            document.getElementById('modal-body').innerHTML =
+              '<h2 class="sec-title">✏️ Редактор времени</h2>' +
+              '<p class="sub">' + esc(it4.task) + '</p>' +
+              '<div class="input-row"><input type="time" class="inp" id="ed-start-inp" value="' + fromMins(it4.start) + '" />' +
+              '<input type="number" inputmode="numeric" class="inp" id="ed-dur-inp" value="' + it4.dur + '" placeholder="Мин" /></div>' +
+              '<div class="grid-2" style="margin-top:12px;"><button type="button" class="btn btn-soft" id="btn-close-modal">Отмена</button>' +
+              '<button type="button" class="btn btn-sage" id="btn-save-time-modal" data-idx="' + i4 + '">Сохранить</button></div>';
+            document.getElementById('modal-bg').classList.add('open');
+            return;
+          }
+        } else if (act === 'copy-day') {
+          var src = state.weekPlans[state.selectedDay] || [];
+          state.weekPlans[id] = src.map(function (x, idx) {
+            var cp = JSON.parse(JSON.stringify(x));
+            cp.id = id + '_' + idx + '_' + Date.now();
+            cp.done = '';
+            cp.shiftMin = 0;
+            return cp;
+          });
+          toast('Скопировано в ' + DAY_FULL[id]);
+        } else if (act === 'tog-mar-day') {
+          var dIdx = parseInt(actEl.getAttribute('data-d'), 10);
+          state.marathons.forEach(function (m) {
+            if (m.id === id && Array.isArray(m.days)) m.days[dIdx] = !m.days[dIdx];
+          });
+        } else if (act === 'del-mar') {
+          state.marathons = state.marathons.filter(function (m) { return m.id !== id; });
+        } else if (act === 'tog-am') {
+          lg.skinAm[id] = !lg.skinAm[id];
+        } else if (act === 'tog-pm') {
+          lg.skinPm[id] = !lg.skinPm[id];
+        } else if (act === 'del-meal') {
+          var mIdx = parseInt(actEl.getAttribute('data-idx'), 10);
+          lg.meals.splice(mIdx, 1);
+        } else if (act === 'add-10p') {
+          state.books.forEach(function (b) { if (b.id === id) b.pages = (Number(b.pages) || 0) + 10; });
+        }
+
+        save();
+        renderAll();
+      });
+
+      // Автоподсчёт минут на сайте
+      setInterval(function () {
+        if (document.visibilityState === 'visible') {
+          var lg = getLog(todayKey());
+          lg.screenSiteMin = (Number(lg.screenSiteMin) || 0) + 1;
+          save();
+          if (state.tab === 'routine') renderAll();
+        }
+      }, 60000);
+
+      window.addEventListener('resize', renderLoft3D);
+
+      load();
+      bindLoftPointer();
+      updateTimerView();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
